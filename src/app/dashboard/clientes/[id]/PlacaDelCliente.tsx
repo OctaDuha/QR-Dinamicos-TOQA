@@ -22,8 +22,10 @@ export function PlacaDelCliente({
 
   return (
     <li className="border-t py-3" style={{ borderColor: "var(--line)" }}>
+      {/* En el celular, los datos ocupan todo el ancho y los botones van
+          abajo: al lado se apretaba el texto hasta no leerse. */}
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <div className="min-w-0 flex-1">
+        <div className="w-full min-w-0 sm:w-auto sm:flex-1">
           <p className="text-sm">
             <Link
               href={`/dashboard/qr/${placa.id}`}
@@ -40,10 +42,10 @@ export function PlacaDelCliente({
             {Number(placa.total_scans) === 1 ? "1 escaneo" : `${placa.total_scans} escaneos`}
           </p>
         </div>
-        <div className="flex items-start gap-1">
+        <div className="flex w-full items-start gap-1 sm:w-auto">
           <button
             type="button"
-            className={abierto === "editar" ? "btn btn-primary text-xs" : "btn btn-secondary text-xs"}
+            className={`${abierto === "editar" ? "btn btn-primary" : "btn btn-secondary"} flex-1 text-xs sm:flex-none`}
             aria-expanded={abierto === "editar"}
             onClick={() => alternar("editar")}
           >

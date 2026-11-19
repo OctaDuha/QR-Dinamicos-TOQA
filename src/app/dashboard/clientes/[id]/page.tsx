@@ -59,8 +59,11 @@ export default async function ClientePage({ params }: { params: Promise<{ id: st
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[360px_minmax(0,1fr)]">
-        <div className="flex flex-col gap-5">
+      {/* En el celular: los datos del cliente, sus placas y recién al final la
+          zona peligrosa. En la computadora, datos y zona peligrosa a la
+          izquierda y las placas a la derecha, como siempre. */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[360px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start">
+        <div className="flex flex-col gap-5 lg:col-start-1 lg:row-start-1">
           <div className="card p-5">
             <ClienteForm
               cliente={{
@@ -78,16 +81,9 @@ export default async function ClientePage({ params }: { params: Promise<{ id: st
               </p>
             </div>
           ) : null}
-
-          {sesion.rol === "dueno" ? (
-            <div className="card p-5">
-              <p className="label">Zona peligrosa</p>
-              <BorrarClienteForm id={cliente.id} nombre={cliente.nombre} placas={placas.length} />
-            </div>
-          ) : null}
         </div>
 
-        <div className="card p-5">
+        <div className="card p-5 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <h2 className="text-sm font-semibold">Placas</h2>
           {placas.length > 0 ? (
             <ReporteCliente clienteId={cliente.id} desde={ultimos30.desde} hasta={ultimos30.hasta} />
@@ -110,6 +106,13 @@ export default async function ClientePage({ params }: { params: Promise<{ id: st
             </ul>
           )}
         </div>
+
+        {sesion.rol === "dueno" ? (
+          <div className="card p-5 lg:col-start-1 lg:row-start-2">
+            <p className="label">Zona peligrosa</p>
+            <BorrarClienteForm id={cliente.id} nombre={cliente.nombre} placas={placas.length} />
+          </div>
+        ) : null}
       </div>
     </div>
   );

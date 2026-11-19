@@ -172,7 +172,69 @@ export function QrTable({
         </p>
       ) : null}
 
-      <div className="card overflow-hidden">
+      {/* En el celular, una tarjeta por QR con "Editar" a mano: la tabla
+          obligaba a correr la pantalla hasta el fondo de la derecha. */}
+      <ul className="flex flex-col gap-3 md:hidden">
+        {codes.length > 0 ? (
+          <li>
+            <label className="flex items-center gap-2 px-1 text-xs text-ink-2">
+              <input type="checkbox" checked={todosMarcados} onChange={alternarTodos} />
+              Marcar todos los de esta página
+            </label>
+          </li>
+        ) : null}
+        {codes.map((code) => (
+          <li
+            key={code.id}
+            className="card flex flex-col gap-2 p-4"
+            style={{ background: marcados.has(code.id) ? "var(--accent-soft)" : undefined }}
+          >
+            <div className="flex items-center gap-3">
+              <input
+                type="checkbox"
+                checked={marcados.has(code.id)}
+                onChange={() => alternar(code.id)}
+                aria-label={`Marcar el QR ${formatQrCode(code.id)}`}
+              />
+              <Link
+                href={`/dashboard/qr/${code.id}`}
+                className="numero-placa font-mono text-base font-semibold no-underline"
+              >
+                {formatQrCode(code.id)}
+              </Link>
+              {code.design_name ? <span className="chip truncate">{code.design_name}</span> : null}
+              <span className="ml-auto shrink-0 text-xs text-ink-3">
+                {Number(code.total_scans) === 1 ? "1 escaneo" : `${code.total_scans} escaneos`}
+              </span>
+            </div>
+
+            <div className="min-w-0">
+              <p className="text-sm text-ink-1">{code.label ?? <span className="text-ink-3">Sin etiqueta</span>}</p>
+              {code.cliente_id && code.cliente_nombre ? (
+                <Link
+                  href={`/dashboard/clientes/${code.cliente_id}`}
+                  className="text-xs underline"
+                  style={{ color: "var(--ink-3)" }}
+                >
+                  {code.cliente_nombre}
+                </Link>
+              ) : null}
+              <p className="mt-1 truncate text-xs text-ink-2" title={code.destination_url}>
+                → {code.destination_url}
+              </p>
+            </div>
+
+            <div className="flex gap-2">
+              <Link href={`/dashboard/qr/${code.id}`} className="btn btn-primary flex-1 py-2.5">
+                Editar destino y cliente
+              </Link>
+              <CopyButton value={qrTargetUrl(code.id, base)} title="Copiar la URL que apunta el QR" />
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div className="card hidden overflow-hidden md:block">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[900px] border-collapse text-sm">
             <thead>

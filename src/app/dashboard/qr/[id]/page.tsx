@@ -150,8 +150,21 @@ export default async function QrDetailPage({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <div className="flex flex-col gap-5">
+      {/* En el celular va primero lo que más se usa: cambiar el destino y el
+          cliente. En la computadora, el QR y sus datos quedan a la izquierda y
+          el formulario arriba a la derecha, como siempre. */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[300px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start">
+        <div className="card p-5 lg:col-start-2 lg:row-start-1">
+          <EditQrForm
+            id={code.id}
+            label={code.label}
+            destinationUrl={code.destination_url}
+            cliente={clienteActual}
+            clientes={opcionesCliente}
+          />
+        </div>
+
+        <div className="flex flex-col gap-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <div className="card flex flex-col items-center gap-3 p-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -217,17 +230,7 @@ export default async function QrDetailPage({
           </div>
         </div>
 
-        <div className="flex flex-col gap-5">
-          <div className="card p-5">
-            <EditQrForm
-              id={code.id}
-              label={code.label}
-              destinationUrl={code.destination_url}
-              cliente={clienteActual}
-              clientes={opcionesCliente}
-            />
-          </div>
-
+        <div className="flex flex-col gap-5 lg:col-start-2 lg:row-start-2">
           <div className="card p-5">
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
               <div>

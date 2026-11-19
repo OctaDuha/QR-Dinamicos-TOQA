@@ -36,7 +36,7 @@ Arriba están las secciones: **QRs · Clientes · Placas · Historial · Usuario
 
 ### QRs: la lista de todos los productos
 
-- La tabla tiene el número, la etiqueta, el destino, el cliente y el total de escaneos, con buscador y páginas.
+- La tabla tiene el número, la etiqueta, el destino, el cliente y el total de escaneos, con buscador y páginas. **En el celular**, en vez de la tabla aparece una tarjeta por QR con el botón **"Editar destino y cliente"** bien a la vista, sin tener que correr la pantalla.
 - **Buscador:** encuentra por número, etiqueta, destino o **diseño y medida**. Las palabras pueden ir en cualquier orden, y no importan las tildes ni las mayúsculas: "google 10x10" encuentra todos los del diseño "Google Reseñas VINILO 10x10", y "10x15" encuentra todas las placas de esa medida.
 - **Nuevo QR / lote**: crea uno o muchos números nuevos de una vez. Se numeran solos, a continuación del último. Los números **nunca se reutilizan**, aunque se borre uno.
 - **Importar CSV**: carga muchos de una vez desde una planilla. También sirve para reconstruir todo desde una copia de respaldo.
@@ -47,6 +47,8 @@ Arriba están las secciones: **QRs · Clientes · Placas · Historial · Usuario
 - Se pueden **tildar varios** para generar sus placas de una.
 
 ### Ficha de cada QR (tocando "Editar")
+
+En el celular, lo primero que aparece es el formulario para cambiar la etiqueta, el destino y el cliente. Más abajo, el QR, sus direcciones y las estadísticas.
 
 - **URL fija del QR**: la dirección que va impresa.
 - **Para grabar en el chip NFC**: la dirección para el chip, con botón de copiar. Se graba con NFC Tools y después se **bloquea** el chip.
