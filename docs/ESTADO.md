@@ -171,6 +171,7 @@ Las variables de entorno están documentadas en `.env.example`.
   - Los textos se editan desde el panel.
   - Si piden hablar con una persona, o si el dueño responde desde el celular, se calla 12 horas con ese número.
   - Después de "Quiero un producto" o "Tengo un problema", al primer mensaje del cliente le avisa una vez "¡Perfecto! En breve te responderá una persona del equipo 🙌" (pedido del dueño el 22/10), salvo que el dueño ya haya respondido.
+- **El panel se instala como app en el celular** (pedido del dueño, 20/11), sin Play Store: Chrome → ⋮ → "Instalar y crear acceso directo" → "Instalar"; en iPhone, Safari → Compartir → "Agregar a inicio". Abre el panel a pantalla completa. Sin service worker a propósito, para no cachear nada. El dueño la instaló en su Android el 20/11. Si Chrome dice "No se puede instalar esta app", es una pestaña abierta desde antes de publicar: hay que abrir una pestaña nueva.
 - **Página de inicio:**
   - Pública y permanente. Quien tiene sesión iniciada va directo al panel.
   - Colores: azul `#223f84` y naranja `#fa8632`.
