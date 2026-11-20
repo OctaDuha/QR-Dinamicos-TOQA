@@ -704,6 +704,20 @@ Enterprise. Se sacó el 4/11/2026, junto con sus rutas (`/api/canva/*`) y
 imprenta. Las tablas `canva_connections`, `canva_batches` y `canva_batch_items`
 siguen en `supabase/schema.sql` sin uso; no molestan y no hace falta borrarlas.
 
+## Instalar el panel en el celular (PWA)
+
+`src/app/manifest.ts` (servido en `/manifest.webmanifest`), los íconos de
+`public/iconos/` y `src/app/icon.png` / `apple-icon.png` hacen que el sitio se
+pueda instalar como app desde Chrome ("Instalar app") o Safari ("Agregar a
+inicio"), sin Play Store. Abre `/dashboard` a pantalla completa; si no hay
+sesión, el panel manda al login como siempre.
+
+**No hay service worker, a propósito.** Chrome ya no lo exige para instalar, y
+un service worker que cachee respuestas podría servir un destino viejo en las
+rutas de los QR o una versión vieja del panel. Sin él, la app siempre muestra
+el sitio en vivo. El ícono maskable (`toqa-maskable-512.png`) deja el logo dentro
+de la zona segura para que Android lo recorte en círculo sin comerse letras.
+
 ## Seguridad
 
 - Todas las tablas tienen RLS activo. El rol `anon` no puede leer ni escribir

@@ -129,6 +129,17 @@ En el celular, lo primero que aparece es el formulario para cambiar la etiqueta,
 
 ---
 
+## Tener el panel como app en el celular
+
+El panel se puede instalar en el celular como si fuera una app, sin pasar por el Play Store: queda un ícono de TOQA en el menú y se abre a pantalla completa, directo en el panel, sin la barra del navegador.
+
+- **Android (Chrome)**: entrá a toqaqr.com.ar/dashboard, tocá los tres puntitos de arriba a la derecha y elegí **"Instalar app"** (en algunos celulares dice **"Agregar a la pantalla principal"**).
+- **iPhone (Safari)**: entrá a toqaqr.com.ar/dashboard, tocá el botón **Compartir** (el cuadrado con la flecha para arriba) y elegí **"Agregar a inicio"**.
+
+No hay que actualizarla nunca: cada vez que la abrís muestra la versión del sitio de ese momento. Si la querés sacar, se borra como cualquier app.
+
+---
+
 ## Copias de seguridad
 
 - **Automática en Vercel**: cada vez que cambia la lista se guarda el CSV.

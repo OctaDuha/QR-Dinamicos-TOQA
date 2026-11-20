@@ -103,10 +103,15 @@ A printed plaque can't be corrected, so every URL form that was ever printed kee
 
 `src/lib/reporte-imagen.tsx` renders the PNG report with `next/og`, using fonts read from `src/assets/fuentes`. Every route that renders it, or that renders plaques (the number outlines read the same fonts), must be listed in `outputFileTracingIncludes` in `next.config.ts`.
 
+### Installable app (PWA)
+
+`src/app/manifest.ts` plus the icons in `public/iconos/` and `src/app/icon.png` / `apple-icon.png` make the panel installable from Chrome or Safari, opening `/dashboard`. There is deliberately no service worker: a cached response could serve a stale destination on the QR routes.
+
 ### Gotchas
 
 - An unlayered `a { color: inherit }` in `globals.css` beats Tailwind colour utilities on links, so link colours use inline `style`.
 - Forms that must keep their values after an error submit by hand (`startTransition(() => formAction(new FormData(form)))`) instead of `action={…}`, which makes React 19 reset them.
+- The QR redirect routes run on the edge runtime, so under a local `next start` they only see `QR_FALLBACK_URL` if it was set at build time. Without it they show "QR sin destino" instead of redirecting.
 - Normalise textarea values with `.replace(/\r\n?/g, "\n")` before comparing them.
 
 ## Docs
