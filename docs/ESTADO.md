@@ -123,6 +123,8 @@ Las variables de entorno están documentadas en `.env.example`.
 7. ✅ **Verificar el portfolio TOQA WhatsApp**: **verificada el 4/11** (Meta subió el límite a 2000 conversaciones iniciadas por el negocio por día). Se había enviado el 4/11 (Sociedad unipersonal → Registrado → DUHALDE OCTAVIO GABRIEL, alternativo TOQA → verificación de identidad con DNI, porque el registro público tiene el teléfono viejo). Meta dice hasta 48 h. Sin verificar, quedan límites en los mensajes que inicia la empresa.
 8. ✅ Volver a vincular la página y el Instagram de **TOQA** al número: hecho por el dueño el 5/11, desde la app WhatsApp Business (Herramientas para la empresa → Facebook e Instagram). ExplOcta no se vincula.
 
+**Tienda Nube (29/11):** el dueño conectó Tienda Nube con Meta. Su respuesta automática contestaba también por WhatsApp ("¡Hola! 😊 Bienvenido a TOQA NFC…"), y a cada mensaje llegaban dos respuestas: la del bot y la de Tienda Nube. El bot no se entera de lo que manda otra app: solo se calla con los mensajes que el dueño manda desde el celular. **Decisión del dueño (29/11): en WhatsApp contesta solo nuestro bot.** Apagó el WhatsApp de Tienda Nube y dejó Tienda Nube solo para Instagram y Facebook. En la app WhatsApp Business, el mensaje de bienvenida y el asistente de IA ya estaban apagados. **Falta probar desde otro celular** que llegue una sola respuesta. Idea pendiente de su OK: que "🛒 Quiero un producto" mande también el link de la tienda de Tienda Nube.
+
 **Cuidados de la coexistencia:**
 - **No registrar el número por API**: lo sacaría de la app del celular.
 - Hay que abrir la app del celular al menos una vez cada 14 días.
