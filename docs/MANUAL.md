@@ -117,6 +117,7 @@ En el celular, lo primero que aparece es el formulario para cambiar la etiqueta,
 - **Tu WhatsApp Business**: muestra que el bot ya atiende en el número real de TOQA (conectado el 4/11), sin dejar de usar la app del celular. Abajo hay un "Volver a conectar", escondido: **no hace falta usarlo**, solo si Meta avisa que la conexión se cortó o lo pide el soporte.
 - **Probar**: a qué número escribirle para ver el menú.
 - **Textos del bot**: lo que contesta en cada opción del menú. Se cambian cuando quieras.
+- **Link de tu tienda** (debajo del texto de "🛒 Quiero un producto"): si pegás el link de tu tienda de Tienda Nube, esa respuesta sale con un botón **"Ver la tienda"** que la abre. Si lo dejás vacío, sale solo el texto.
 - **Últimas consultas al bot**: quién escribió, qué pidió y si **te toca responder** (pidió un producto, avisó un problema o quiere hablar con una persona).
 
 **Cómo se comporta el bot**:

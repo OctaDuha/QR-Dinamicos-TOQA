@@ -78,6 +78,36 @@ export const TEXTOS: { clave: ClaveTexto; titulo: string; ayuda: string; porDefe
 
 export const LARGO_MAXIMO = 1000;
 
+/**
+ * El link de la tienda online (Tienda Nube). Se guarda en la misma tabla que
+ * los textos, con esta clave, para no pedir otra migración. Si está, "🛒 Quiero
+ * un producto" sale con un botón que abre la tienda; si no, sale solo el texto.
+ */
+export const CLAVE_TIENDA = "tienda";
+export const BOTON_TIENDA = "Ver la tienda";
+
+/** El link guardado, solo si es una dirección web válida. */
+export function linkTienda(guardados: Record<string, string> | null | undefined): string | null {
+  return normalizarLink(guardados?.[CLAVE_TIENDA] ?? "");
+}
+
+/**
+ * "mitienda.com.ar" -> "https://mitienda.com.ar". Devuelve null si no es una
+ * dirección web: WhatsApp rechaza el botón entero si el link no es http(s).
+ */
+export function normalizarLink(valor: string): string | null {
+  const limpio = valor.trim();
+  if (!limpio) return null;
+  try {
+    const url = new URL(/^https?:\/\//i.test(limpio) ? limpio : `https://${limpio}`);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    if (!url.hostname.includes(".")) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
 /** Los textos de la base encima de los de siempre. */
 export function textosDelBot(guardados: Record<string, string> | null | undefined): Record<ClaveTexto, string> {
   return Object.fromEntries(

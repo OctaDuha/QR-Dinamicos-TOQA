@@ -139,6 +139,21 @@ export function enviarLista(para: string, texto: string, boton: string, seccion:
   });
 }
 
+/**
+ * Un texto con un botón que abre una página (por ejemplo, la tienda). El
+ * botón admite hasta 20 letras y el texto hasta 1024.
+ */
+export function enviarBotonLink(para: string, texto: string, boton: string, url: string) {
+  return mandar(para, {
+    type: "interactive",
+    interactive: {
+      type: "cta_url",
+      body: { text: texto.slice(0, 1024) },
+      action: { name: "cta_url", parameters: { display_text: boton.slice(0, 20), url } },
+    },
+  });
+}
+
 /** Sube la imagen a WhatsApp y la manda con su texto al pie. */
 export async function enviarImagen(para: string, png: ArrayBuffer, nombre: string, pie: string): Promise<Respuesta> {
   const formulario = new FormData();

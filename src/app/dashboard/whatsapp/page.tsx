@@ -5,7 +5,7 @@ import { mostrarTelefono } from "@/lib/clientes";
 import { fechaCorta } from "@/lib/estadisticas";
 import { siteUrl } from "@/lib/qr";
 import { sesionActual } from "@/lib/roles";
-import { textosDelBot } from "@/lib/bot-textos";
+import { linkTienda, textosDelBot } from "@/lib/bot-textos";
 import { META_APP_ID, META_CONFIG_ID, META_VERSION, configWhatsapp, tokenVerificacion } from "@/lib/whatsapp";
 
 import { CopyButton } from "../_components/CopyButton";
@@ -64,9 +64,11 @@ export default async function WhatsappPage() {
   // Los números de prueba que da Meta son todos +1 555…: con cualquier otro,
   // el bot ya está en el número real y la conexión está hecha.
   const conectado = Boolean(config.numero) && !config.numero?.startsWith("1555");
-  const textosActuales = textosDelBot(
-    Object.fromEntries(((textos.data ?? []) as { clave: string; texto: string }[]).map((t) => [t.clave, t.texto])),
+  const textosGuardados = Object.fromEntries(
+    ((textos.data ?? []) as { clave: string; texto: string }[]).map((t) => [t.clave, t.texto]),
   );
+  const textosActuales = textosDelBot(textosGuardados);
+  const tiendaActual = linkTienda(textosGuardados) ?? "";
   const migrada = verificacion.error?.code !== "PGRST202";
   const llaveOk = verificacion.data === true;
   const datosMeta = Boolean(config.token && config.appSecret && config.phoneId);
@@ -203,7 +205,7 @@ export default async function WhatsappPage() {
         {textos.error ? (
           <p className="text-sm text-ink-3">Para editarlos falta correr en Supabase el archivo 2026-10-bot-whatsapp.sql.</p>
         ) : (
-          <TextosBot actuales={textosActuales} />
+          <TextosBot actuales={textosActuales} tienda={tiendaActual} />
         )}
       </div>
 

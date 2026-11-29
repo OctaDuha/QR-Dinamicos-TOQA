@@ -1,12 +1,20 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-import { textosDelBot, type ClaveTexto } from "./bot-textos";
+import { BOTON_TIENDA, linkTienda, textosDelBot, type ClaveTexto } from "./bot-textos";
 import { fechaArgentina, fechaCorta, leerRango, type Rango } from "./estadisticas";
 import { slug } from "./estadisticas-pedido";
 import { dibujarReporte, sumarSeries, type TotalPlaca } from "./reporte-imagen";
 import { createHash } from "node:crypto";
 
-import { configWhatsapp, enviarImagen, enviarLista, enviarTexto, esUsuarioSinNumero, type Opcion } from "./whatsapp";
+import {
+  configWhatsapp,
+  enviarBotonLink,
+  enviarImagen,
+  enviarLista,
+  enviarTexto,
+  esUsuarioSinNumero,
+  type Opcion,
+} from "./whatsapp";
 
 /**
  * El bot de TOQA. Comparte el número con la persona que atiende el WhatsApp
@@ -335,6 +343,17 @@ export async function atender(mensaje: MensajeEntrante): Promise<void> {
     const enviado = await enviarTexto(de, textos[clave] + extra);
     if (!enviado.ok) console.error(`[bot] no pude mandar "${clave}":`, enviado.error);
   };
+  // Con el link de la tienda cargado, el texto sale con un botón que la abre.
+  // Si WhatsApp rechaza el botón, va el texto con el link escrito abajo, para
+  // que la persona no se quede sin respuesta.
+  const ofrecerProductos = async () => {
+    const tienda = linkTienda(r.textos);
+    if (!tienda) return decir("producto");
+    const enviado = await enviarBotonLink(de, textos.producto, BOTON_TIENDA, tienda);
+    if (enviado.ok) return;
+    console.error("[bot] no pude mandar el botón de la tienda:", enviado.error);
+    await decir("producto", `\n\n🛍️ Mirá la tienda: ${tienda}`);
+  };
   const mostrarMenu = async () => {
     const saludo = esCliente ? textos.saludo_cliente.replaceAll("{nombre}", r.clientes.join(" y ")) : textos.saludo;
     const enviado = await enviarLista(
@@ -361,7 +380,7 @@ export async function atender(mensaje: MensajeEntrante): Promise<void> {
   if (opcion) {
     switch (opcion) {
       case "toqa:producto":
-        await decir("producto");
+        await ofrecerProductos();
         await callarse();
         await esperarPedido();
         await anotar("producto");

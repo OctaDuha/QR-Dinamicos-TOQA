@@ -306,6 +306,10 @@ tiene un asistente que comparte el número con la persona que atiende:
   `bot_esperas`; si la persona ya respondió desde la app, se borra y no sale.
 - En medio de una charla no se mete. Lo explícito se contesta siempre:
   sus opciones, "menú" y "estadísticas".
+- "🛒 Quiero un producto" sale con un botón "Ver la tienda" (mensaje
+  interactivo `cta_url`) si el dueño cargó el link de su tienda en el panel.
+  Se guarda en `bot_textos` con la clave `tienda`, para no pedir otra
+  migración. Si WhatsApp rechaza el botón, va el texto con el link escrito.
 - Los textos se editan en *WhatsApp* → Textos del bot (`bot_textos`); los
   no editados usan los de `src/lib/bot-textos.ts`. Los títulos del menú son
   fijos porque WhatsApp no acepta más de 24 caracteres.

@@ -3,15 +3,16 @@
 import { startTransition, useActionState, useState } from "react";
 
 import { IDLE } from "@/lib/action-state";
-import { LARGO_MAXIMO, TEXTOS, type ClaveTexto } from "@/lib/bot-textos";
+import { BOTON_TIENDA, CLAVE_TIENDA, LARGO_MAXIMO, TEXTOS, type ClaveTexto } from "@/lib/bot-textos";
 
 import { Feedback } from "../_components/Feedback";
 import { guardarTextos } from "./actions";
 
 /** Los textos que manda el bot, para cambiarlos sin tocar el código. */
-export function TextosBot({ actuales }: { actuales: Record<ClaveTexto, string> }) {
+export function TextosBot({ actuales, tienda }: { actuales: Record<ClaveTexto, string>; tienda: string }) {
   const [state, formAction, guardando] = useActionState(guardarTextos, IDLE);
   const [valores, setValores] = useState(actuales);
+  const [linkTienda, setLinkTienda] = useState(tienda);
 
   return (
     <form
@@ -48,6 +49,28 @@ export function TextosBot({ actuales }: { actuales: Record<ClaveTexto, string> }
             onChange={(event) => setValores((v) => ({ ...v, [clave]: event.target.value }))}
           />
           <p className="mt-1 text-xs text-ink-3">{ayuda}</p>
+          {clave === "producto" ? (
+            <div className="mt-3">
+              <label className="label" htmlFor="texto-tienda">
+                Link de tu tienda (opcional)
+              </label>
+              <input
+                id="texto-tienda"
+                name={CLAVE_TIENDA}
+                type="text"
+                inputMode="url"
+                autoComplete="off"
+                className="input"
+                placeholder="https://tutienda.mitiendanube.com"
+                value={linkTienda}
+                onChange={(event) => setLinkTienda(event.target.value)}
+              />
+              <p className="mt-1 text-xs text-ink-3">
+                Si lo cargás, el texto de arriba sale con un botón &quot;{BOTON_TIENDA}&quot; que abre tu tienda. Vacío,
+                sale solo el texto.
+              </p>
+            </div>
+          ) : null}
         </div>
       ))}
       <Feedback state={state} />

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import type { ActionState } from "@/lib/action-state";
-import { LARGO_MAXIMO, TEXTOS } from "@/lib/bot-textos";
+import { CLAVE_TIENDA, LARGO_MAXIMO, normalizarLink, TEXTOS } from "@/lib/bot-textos";
 import { sesionActual } from "@/lib/roles";
 import { conectarCuenta } from "@/lib/whatsapp";
 
@@ -47,13 +47,28 @@ export async function guardarTextos(_prev: ActionState, formData: FormData): Pro
     return { ok: false, message: `"${largo.titulo}" es muy largo: hasta ${LARGO_MAXIMO} letras.`, campos };
   }
 
-  const guardar = TEXTOS.filter(({ clave, porDefecto }) => campos[clave].trim() && campos[clave].trim() !== porDefecto);
-  const borrar = TEXTOS.filter(({ clave }) => !guardar.some((g) => g.clave === clave)).map(({ clave }) => clave);
+  // El link de la tienda: vacío lo saca; si no es una dirección web, avisa.
+  const tiendaEscrita = String(formData.get(CLAVE_TIENDA) ?? "").trim();
+  const tienda = normalizarLink(tiendaEscrita);
+  if (tiendaEscrita && !tienda) {
+    return {
+      ok: false,
+      message: "El link de la tienda no parece una dirección web. Copialo entero desde el navegador.",
+      campos: { ...campos, [CLAVE_TIENDA]: tiendaEscrita },
+    };
+  }
+
+  const ahora = new Date().toISOString();
+  const guardar: { clave: string; texto: string; actualizado_en: string }[] = TEXTOS.filter(
+    ({ clave, porDefecto }) => campos[clave].trim() && campos[clave].trim() !== porDefecto,
+  ).map(({ clave }) => ({ clave, texto: campos[clave].trim(), actualizado_en: ahora }));
+  if (tienda) guardar.push({ clave: CLAVE_TIENDA, texto: tienda, actualizado_en: ahora });
+  const borrar = [...TEXTOS.map(({ clave }): string => clave), CLAVE_TIENDA].filter(
+    (clave) => !guardar.some((g) => g.clave === clave),
+  );
 
   if (guardar.length > 0) {
-    const { error } = await sesion.supabase.from("bot_textos").upsert(
-      guardar.map(({ clave }) => ({ clave, texto: campos[clave].trim(), actualizado_en: new Date().toISOString() })),
-    );
+    const { error } = await sesion.supabase.from("bot_textos").upsert(guardar);
     if (error) return { ok: false, message: `No pude guardar: ${error.message}`, campos };
   }
   if (borrar.length > 0) {
